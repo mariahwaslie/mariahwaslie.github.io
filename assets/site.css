@@ -1,0 +1,81 @@
+/* Mariah Waslie portfolio — shared styles. Page layouts are inline from the approved designs;
+   this file adds the base, focus states, and the phone and tablet layouts. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; background: #FAFAF7; color: #141414; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; }
+a { color: #141414; }
+a:hover { color: #3D5A80; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 2px solid #3D5A80; outline-offset: 3px; }
+button { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- tablet ---------- */
+@media (max-width: 980px) {
+  [style*="max-width: 1200px"] { padding-left: 28px !important; padding-right: 28px !important; }
+  [style*="grid-template-columns: repeat(12"] { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+  [style*="grid-column: span"] { grid-column: auto !important; min-width: 0 !important; }
+  section[style*="background: #141414; color: #FAFAF7"][style*="grid-template-columns: repeat("] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  section[style*="background: #141414; color: #FAFAF7"][style*="grid-template-columns: repeat("] > div { border-left: 0 !important; border-top: 1px solid #4A4A46; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 700px) {
+  [style*="max-width: 1200px"] { padding-left: 18px !important; padding-right: 18px !important; padding-bottom: 64px !important; }
+  [style*="min-width:"] { min-width: 0 !important; }
+
+  /* every multi-column grid stacks, except the row layouts kept below */
+  [style*="grid-template-columns: repeat("] { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="border-left: 1px solid"][style*="padding"] { border-left: 0 !important; }
+
+  /* type scale */
+  [style*="font-size: 150px"], [style*="font-size: 140px"], [style*="font-size: 120px"], [style*="font-size: 112px"] { font-size: 60px !important; }
+  h1, h1 span { font-size: 40px !important; line-height: 1.06 !important; }
+  [style*="font-size: 94px"], [style*="font-size: 90px"], [style*="font-size: 88px"], [style*="font-size: 84px"], [style*="font-size: 80px"], [style*="font-size: 78px"], [style*="font-size: 76px"], [style*="font-size: 74px"], [style*="font-size: 72px"], [style*="font-size: 66px"], [style*="font-size: 64px"] { font-size: 40px !important; }
+  [style*="font-size: 60px"], [style*="font-size: 58px"], [style*="font-size: 56px"], [style*="font-size: 54px"], [style*="font-size: 52px"], [style*="font-size: 50px"] { font-size: 36px !important; }
+  [style*="font-size: 46px"], [style*="font-size: 44px"], [style*="font-size: 40px"], [style*="font-size: 38px"] { font-size: 30px !important; }
+  [style*="font-size: 36px"], [style*="font-size: 34px"] { font-size: 26px !important; }
+  [style*="font-size: 20px"] { font-size: 18px !important; }
+
+  /* nav */
+  nav { gap: 10px !important; }
+  nav > div { gap: 8px 16px !important; flex-wrap: wrap !important; font-size: 14px; }
+
+  /* roomier blocks get tighter padding */
+  [style*="padding: 64px 56px"], [style*="padding: 56px"] { padding: 32px 20px !important; }
+  [style*="padding: 36px"] { padding: 20px !important; }
+  [style*="padding: 28px"] { padding: 18px !important; }
+  [style*="margin-top: 80px"] { margin-top: 56px !important; }
+  [style*="padding-top: 80px"] { padding-top: 56px !important; }
+  [style*="padding-top: 72px"] { padding-top: 52px !important; }
+
+  /* dark stat bands: two per row */
+  section[style*="background: #141414; color: #FAFAF7"][style*="grid-template-columns: repeat("] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  section[style*="background: #141414; color: #FAFAF7"][style*="grid-template-columns: repeat("] > div { border-left: 0 !important; border-top: 1px solid #4A4A46; padding: 20px 16px !important; }
+
+  /* tab strips: two per row */
+  [role="tablist"][style*="grid-template-columns: repeat("] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [role="tablist"] button { min-height: 72px !important; }
+
+  /* the 30-second summary box */
+  [aria-label="Summary"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [aria-label="Summary"] > div { border-right: 0 !important; border-bottom: 1px solid #CFCFC8; padding: 16px 18px !important; }
+  [aria-label="Summary"] > div:first-child { flex-direction: row !important; align-items: baseline; }
+
+  /* Work list rows: numeral + title, then description and link */
+  a[style*="grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr) 120px"] { grid-template-columns: 40px minmax(0, 1fr) !important; gap: 6px 12px !important; }
+  a[style*="grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr) 120px"] > span:nth-child(n+3) { grid-column: 2 !important; text-align: left !important; }
+
+  /* meta strip under each title, and the start-here columns */
+  section[style*="border-bottom: 1px solid #141414; font-size: 15px"] > div { padding: 12px 0 !important; border-left: 0 !important; }
+  [aria-label="Start here"] > div > div { padding: 18px 0 !important; border-left: 0 !important; }
+  [style*="font-size: 22px; line-height: 1.6"] { font-size: 17px !important; }
+
+  /* contact buttons */
+  [style*="font-size: 24px"] { font-size: 20px !important; }
+  a[style*="min-height: 72px"] { padding: 0 18px !important; }
+
+  /* long words and code never widen the page */
+  pre { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+  p, li, span, a { overflow-wrap: break-word; }
+}
